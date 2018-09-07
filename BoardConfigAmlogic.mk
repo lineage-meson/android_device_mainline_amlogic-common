@@ -16,6 +16,7 @@ include $(AMLOGIC_COMMON_SOC_PATH)/board.mk
 # Boot parameters
 AMLOGIC_ANDROIDBOOT_PARAMS :=
 AMLOGIC_ANDROIDBOOT_PARAMS += androidboot.load_modules_parallel=true
+AMLOGIC_ANDROIDBOOT_PARAMS += androidboot.usbcontroller=ff400000.usb
 ifneq ($(TARGET_SELINUX_ENFORCE), true)
 AMLOGIC_ANDROIDBOOT_PARAMS += androidboot.selinux=permissive
 endif
