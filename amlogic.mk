@@ -41,6 +41,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     bluetooth.profile.pan.panu.enabled=true \
     bluetooth.profile.vcp.controller.enabled=true
 
+# Factory reset protection
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.frp.pst=/dev/block/by-name/frp
+
 # Firmware
 PRODUCT_PACKAGES += \
     linux_firmware_meson-vdec
