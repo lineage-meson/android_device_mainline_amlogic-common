@@ -71,6 +71,9 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 PRODUCT_SOONG_NAMESPACES += \
     $(AMLOGIC_COMMON_PATH)
 
+# Storage
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
 # Wifi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service
