@@ -3,6 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Baseline Manifest, must be declared before any module manifests
+DEVICE_MANIFEST_FILE ?= $(AMLOGIC_COMMON_PATH)/manifests/manifest.202504.xml
+
 # Inherit from mainline/common
 include device/mainline/common/BoardConfigMainlineCommon.mk
 
