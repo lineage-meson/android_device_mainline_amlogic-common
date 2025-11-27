@@ -3,6 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Bluetooth
+/dev/rfkill                         0660    bluetooth    bluetooth
+
 # Graphics
 /dev/dma_heap/system                0666    system    graphics
 /dev/dma_heap/linux,cma             0666    system    graphics

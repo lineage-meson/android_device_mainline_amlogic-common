@@ -21,6 +21,10 @@ ifeq ($(TARGET_AMLOGIC_SOC_FAMILY),)
     endif
 endif
 
+# Audio
+TARGET_AUDIO_HAL := baylibre
+TARGET_AUDIO_POLICY := baylibre
+
 # Graphics
 TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 
