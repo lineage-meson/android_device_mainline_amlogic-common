@@ -70,3 +70,15 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(AMLOGIC_COMMON_PATH)
+
+# Wifi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service
+
+PRODUCT_COPY_FILES += \
+    $(AMLOGIC_COMMON_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+    $(AMLOGIC_COMMON_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
+
+PRODUCT_PROPERTY_OVERRIDES += \
+	wifi.interface=wlan0 \
+	wifi.supplicant_scan_interval=15
