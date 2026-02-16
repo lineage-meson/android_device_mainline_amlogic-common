@@ -1,0 +1,2 @@
+# Allow hal_bootctl_server read/write on the misc partitions.
+allow hal_bootctl_server misc_block_device:blk_file rw_file_perms;

@@ -1,0 +1,2 @@
+# Allow update_engine read/write on the misc partition.
+allow update_engine misc_block_device:blk_file rw_file_perms;

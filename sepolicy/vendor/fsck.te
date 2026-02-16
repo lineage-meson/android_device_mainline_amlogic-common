@@ -1,0 +1,8 @@
+# Allow boot_control_hal to get attributes on partitions.
+allow fsck {
+    cache_block_device
+    userdata_block_device
+    dtbo_block_device
+    metadata_block_device
+    super_block_device
+}:blk_file { getattr read write open ioctl };

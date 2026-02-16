@@ -1,0 +1,6 @@
+# Allow update_engine read/write on device-specific partitions.
+allow update_engine_common {
+	recovery_block_device
+	vbmeta_block_device
+}:blk_file rw_file_perms;
+

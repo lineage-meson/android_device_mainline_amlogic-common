@@ -1,0 +1,8 @@
+# Allow init access custom paritions.
+allow init {
+    boot_block_device
+    vbmeta_block_device
+}:{ blk_file lnk_file } relabelto;
+
+# Allow init read/write on the misc partitions.
+allow init misc_block_device:blk_file rw_file_perms;
