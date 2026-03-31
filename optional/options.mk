@@ -21,6 +21,9 @@ ifeq ($(TARGET_AMLOGIC_SOC_FAMILY),)
     endif
 endif
 
+# Graphics
+TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
+
 # Suspend
 TARGET_SUPPORTS_SUSPEND := false
 
