@@ -20,7 +20,8 @@ AMLOGIC_ANDROIDBOOT_PARAMS += androidboot.selinux=permissive
 endif
 
 AMLOGIC_KERNEL_PARAMS := \
-    console=ttyAML0,115200
+    console=ttyAML0,115200 \
+    firmware_class.path=/vendor/firmware
 
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
