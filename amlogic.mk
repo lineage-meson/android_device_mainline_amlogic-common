@@ -16,6 +16,10 @@ include $(AMLOGIC_COMMON_SOC_PATH)/product.mk
 # Architecture
 TARGET_SUPPORTS_64_BIT_APPS ?= true
 
+# Firmware
+PRODUCT_PACKAGES += \
+    linux_firmware_meson-vdec
+
 # Init
 PRODUCT_PACKAGES += \
     init.amlogic.rc \
