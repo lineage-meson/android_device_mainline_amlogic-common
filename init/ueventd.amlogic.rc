@@ -2,3 +2,8 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
+
+# Graphics
+/dev/dma_heap/system                0666    system    graphics
+/dev/dma_heap/linux,cma             0666    system    graphics
+/dev/dma_heap/reserved              0666    system    graphics

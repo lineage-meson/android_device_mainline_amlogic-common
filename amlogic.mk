@@ -20,6 +20,9 @@ TARGET_SUPPORTS_64_BIT_APPS ?= true
 PRODUCT_PACKAGES += \
     linux_firmware_meson-vdec
 
+# Graphics allocator
+TARGET_MINIGBM_PLATFORM := gbm_mesa
+
 # Init
 PRODUCT_PACKAGES += \
     init.amlogic.rc \
