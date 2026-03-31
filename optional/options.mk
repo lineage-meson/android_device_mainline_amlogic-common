@@ -1,0 +1,27 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# SoC - keep this on top
+include device/mainline/amlogic-common/soc/aml_defs.mk
+ifeq ($(TARGET_AMLOGIC_SOC_FAMILY),)
+    ifeq ($(TARGET_AMLOGIC_SOC),)
+        $(error Please define either TARGET_AMLOGIC_SOC or TARGET_AMLOGIC_SOC_FAMILY)
+    else
+        ifneq ($(filter $(MESON_G12A_FAMILY),$(TARGET_AMLOGIC_SOC)),)
+            TARGET_AMLOGIC_SOC_FAMILY := g12a
+        else ifneq ($(filter $(MESON_G12B_FAMILY),$(TARGET_AMLOGIC_SOC)),)
+            TARGET_AMLOGIC_SOC_FAMILY := g12b
+        else ifneq ($(filter $(MESON_SM1_FAMILY),$(TARGET_AMLOGIC_SOC)),)
+            TARGET_AMLOGIC_SOC_FAMILY := sm1
+        else
+            $(error Please add the SoC to this section)
+        endif
+    endif
+endif
+
+# Inherit from mainline/common
+include device/mainline/common/optional/options.mk
+
+##### Do not add statements below the inherit in above unless necessary #####

@@ -9,6 +9,10 @@ DEVICE_MANIFEST_FILE ?= $(AMLOGIC_COMMON_PATH)/manifests/manifest.202504.xml
 # Inherit from mainline/common
 include device/mainline/common/BoardConfigMainlineCommon.mk
 
+# Include the fragments
+-include $(AMLOGIC_COMMON_PATH)/optional/*/board.mk
+include $(AMLOGIC_COMMON_SOC_PATH)/board.mk
+
 # Boot parameters
 AMLOGIC_ANDROIDBOOT_PARAMS :=
 ifneq ($(TARGET_SELINUX_ENFORCE), true)
