@@ -34,6 +34,9 @@ TARGET_HAS_BATTERY ?= false
 # Suspend
 TARGET_SUPPORTS_SUSPEND := false
 
+# Thermal
+TARGET_THERMAL_HAL := baylibre
+
 # Inherit from mainline/common
 include device/mainline/common/optional/options.mk
 
