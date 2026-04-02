@@ -47,6 +47,8 @@ TARGET_THERMAL_HAL := baylibre
 
 # USB
 TARGET_SUPPORTS_USB_ACCESSORY_MODE := false
+TARGET_USB_GADGET_HAL := baylibre
+TARGET_USB_HAL := baylibre
 
 # Inherit from mainline/common
 include device/mainline/common/optional/options.mk
