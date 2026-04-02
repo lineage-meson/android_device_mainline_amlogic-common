@@ -11,6 +11,20 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.amlogic.g12a.rc",
+    src: "init.amlogic.g12a.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.amlogic.g12b.rc",
+    src: "init.amlogic.g12b.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "ueventd.amlogic.rc",
     src: "ueventd.amlogic.rc",
     vendor: true,

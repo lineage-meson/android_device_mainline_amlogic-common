@@ -4,6 +4,7 @@
 #
 
 import /vendor/etc/init/hw/init.mainline.rc
+import /vendor/etc/init/hw/init.amlogic.${ro.vendor.amlogic.soc.family}.rc
 
 on init
     # ZRAM
