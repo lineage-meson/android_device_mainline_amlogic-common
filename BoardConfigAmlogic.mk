@@ -15,6 +15,25 @@ endif
 AMLOGIC_KERNEL_PARAMS := \
     console=ttyAML0,115200
 
+# Kernel
+BOARD_KERNEL_IMAGE_NAME := Image
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    amlogic_gki.config
+TARGET_KERNEL_SOURCE := kernel/common/android16-6.12
+
+# Kernel modules
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := \
+    $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/modules.load))
+BOARD_SYSTEM_KERNEL_MODULES_LOAD += \
+    $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/system_dlkm.modules.load))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := \
+    $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/vendor_dlkm.modules.load))
+BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
+SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
+
 # Platform
 TARGET_BOARD_PLATFORM := amlogic
 
