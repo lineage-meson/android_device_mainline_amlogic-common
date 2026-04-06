@@ -24,6 +24,9 @@ endif
 # Graphics
 TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 
+# Health
+TARGET_HAS_BATTERY ?= false
+
 # Suspend
 TARGET_SUPPORTS_SUSPEND := false
 
