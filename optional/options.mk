@@ -31,6 +31,9 @@ TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 # Health
 TARGET_HAS_BATTERY ?= false
 
+# Media
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+
 # Suspend
 TARGET_SUPPORTS_SUSPEND := false
 
