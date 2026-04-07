@@ -21,6 +21,9 @@ ifeq ($(TARGET_AMLOGIC_SOC_FAMILY),)
     endif
 endif
 
+# Suspend
+TARGET_SUPPORTS_SUSPEND := false
+
 # Inherit from mainline/common
 include device/mainline/common/optional/options.mk
 
