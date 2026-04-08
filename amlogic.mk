@@ -23,6 +23,11 @@ PRODUCT_PACKAGES += \
 # Graphics allocator
 TARGET_MINIGBM_PLATFORM := gbm_mesa
 
+# Hdmi
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.hdmi.keep_awake=false \
+    ro.hdmi.device_type=4
+
 # Init
 PRODUCT_PACKAGES += \
     init.amlogic.rc \
