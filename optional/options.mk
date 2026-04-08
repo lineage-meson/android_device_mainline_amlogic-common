@@ -31,6 +31,11 @@ TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 # Health
 TARGET_HAS_BATTERY ?= false
 
+# HDMI
+ifeq ($(PRODUCT_IS_ATV), true)
+TARGET_TV_HDMI_CEC_HAL ?= baylibre
+endif
+
 # Media
 TARGET_MEDIA_C2_HAL := v4l2_codec2
 
