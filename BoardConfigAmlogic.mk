@@ -36,6 +36,7 @@ BOARD_RECOVERY_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_LOAD += \
     $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/system_dlkm.modules.load))
+BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(AMLOGIC_COMMON_PATH)/modprobe/system_dlkm.modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(AMLOGIC_COMMON_PATH)/modprobe/vendor_dlkm.modules.load))
