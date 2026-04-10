@@ -30,6 +30,10 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 
+# Media
+PRODUCT_PACKAGES += \
+    media_profiles.xml
+
 # Shipping API
 PRODUCT_SHIPPING_API_LEVEL := 36
 
