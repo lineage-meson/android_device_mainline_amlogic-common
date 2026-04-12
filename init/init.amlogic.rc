@@ -5,6 +5,11 @@
 
 import /vendor/etc/init/hw/init.mainline.rc
 
+on init
+    # ZRAM
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 40
+
 # Mount
 on fs
     # Mount everything that does not require fsck
@@ -13,3 +18,7 @@ on fs
 on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
+
+    # Load ZRAM modules before swap activation
+    exec u:r:modprobe:s0 -- /system/bin/modprobe -a -d /system_dlkm/lib/modules zsmalloc zram
+    swapon_all
