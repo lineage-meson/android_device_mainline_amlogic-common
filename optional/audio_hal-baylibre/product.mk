@@ -8,6 +8,9 @@ ifeq ($(TARGET_AUDIO_HAL),baylibre)
 PRODUCT_COPY_FILES += \
     $(AMLOGIC_COMMON_PATH)/optional/audio_hal-baylibre/mixer_controls.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_controls.xml
 
+PRODUCT_PACKAGES += \
+    HdmiAudioOverlay
+
 # Mixer controls configuration file location
 # Points to the Yukawa-specific mixer controls XML
 PRODUCT_PROPERTY_OVERRIDES += \
