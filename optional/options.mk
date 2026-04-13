@@ -45,6 +45,10 @@ TARGET_SUPPORTS_SUSPEND := false
 # Thermal
 TARGET_THERMAL_HAL := baylibre
 
+# USB
+TARGET_SUPPORTS_USB_ACCESSORY_MODE := false
+TARGET_USB_INIT_SCRIPT := amlogic
+
 # Inherit from mainline/common
 include device/mainline/common/optional/options.mk
 

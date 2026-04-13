@@ -5,6 +5,7 @@
 
 import /vendor/etc/init/hw/init.mainline.rc
 import /vendor/etc/init/hw/init.amlogic.${ro.vendor.amlogic.soc.family}.rc
+import /vendor/etc/init/hw/init.amlogic.usb.rc
 
 on init
     # ZRAM
