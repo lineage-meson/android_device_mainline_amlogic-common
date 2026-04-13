@@ -56,6 +56,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Init
 PRODUCT_PACKAGES += \
     init.amlogic.rc \
+    init.amlogic.usb.rc \
+    init.recovery.amlogic.rc \
     ueventd.amlogic.rc
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
