@@ -2,3 +2,6 @@
 genfscon sysfs /devices/platform/gpu                                 u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/ffe40000.gpu                    u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/ff900000.vpu                    u:object_r:sysfs_gpu:s0
+
+# MMC
+genfscon sysfs /devices/platform/soc/ffe07000.mmc                    u:object_r:sysfs_mmc:s0

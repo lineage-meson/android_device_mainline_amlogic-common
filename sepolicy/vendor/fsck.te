@@ -6,3 +6,7 @@ allow fsck {
     metadata_block_device
     super_block_device
 }:blk_file { getattr read write open ioctl };
+
+# Allow fsck to access MMC sysfs attributes for filesystem checks
+# This is needed to check zoned device properties and partition information
+r_dir_file(fsck, sysfs_mmc)
