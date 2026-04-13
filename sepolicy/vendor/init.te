@@ -6,3 +6,6 @@ allow init {
 
 # Allow init read/write on the misc partitions.
 allow init misc_block_device:blk_file rw_file_perms;
+
+# Allow init to tune MMC sysfs attributes
+allow init sysfs_mmc:file rw_file_perms;

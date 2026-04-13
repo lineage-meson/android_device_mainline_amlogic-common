@@ -1,0 +1,2 @@
+# Allow dumpstate to access MMC sysfs attributes
+allow dumpstate sysfs_mmc:file r_file_perms;
