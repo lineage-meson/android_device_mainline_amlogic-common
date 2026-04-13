@@ -25,6 +25,9 @@ AMLOGIC_KERNEL_PARAMS := \
     console=ttyAML0,115200 \
     firmware_class.path=/vendor/firmware
 
+# Display
+TARGET_SCREEN_DENSITY ?= 320
+
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_CONFIG := \
