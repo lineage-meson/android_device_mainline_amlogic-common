@@ -18,7 +18,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 PRODUCT_VENDOR_PROPERTIES += \
+    graphics.gpu.profiler.support=true \
     ro.hardware.vulkan=panfrost \
-	ro.opengles.version=196864
+	ro.opengles.version=196864 \
+    ro.vendor.hwc.use_overlay_planes=1 \
+    vendor.hwc.drm.scale_with_gpu=0
 
 endif # TARGET_GRAPHICS
