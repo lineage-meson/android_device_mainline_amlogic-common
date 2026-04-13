@@ -11,6 +11,9 @@ on init
     write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/swappiness 40
 
+    # Some user code relies on ro.boot.hardware.revision
+    setprop ro.boot.hardware.revision ${ro.revision}
+
 # Mount
 on fs
     # Mount everything that does not require fsck
