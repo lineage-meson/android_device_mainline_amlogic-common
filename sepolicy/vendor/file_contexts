@@ -14,3 +14,6 @@
 /dev/block/by-name/vbmeta(_[ab])?         u:object_r:vbmeta_block_device:s0
 /dev/block/by-name/vendor_boot(_[ab])?    u:object_r:boot_block_device:s0
 /dev/block/by-name/userdata               u:object_r:userdata_block_device:s0
+
+# Executables
+/vendor/bin/aml_device_cfg				  u:object_r:aml_device_cfg_exec:s0

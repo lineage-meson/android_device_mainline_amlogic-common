@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.aml_device_cfg /vendor/bin/aml_device_cfg
+    class early_hal
+    group root
+    user root
+    oneshot

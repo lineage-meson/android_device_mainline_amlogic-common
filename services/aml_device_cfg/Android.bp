@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "aml_device_cfg",
+    srcs: ["aml_device_cfg.cpp"],
+    init_rc: ["aml_device_cfg.rc"],
+    shared_libs: ["libbase"],
+    vendor: true,
+}
