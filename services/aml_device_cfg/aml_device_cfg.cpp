@@ -22,136 +22,137 @@ const std::string kDtCompatiblePath = "/sys/firmware/devicetree/base/compatible"
 
 typedef struct device_info {
     std::string sound_card_model;
+    bool bluetooth;
 } device_info_t;
 
 const std::unordered_map<std::string, device_info_t> kDeviceInfoMap = {
     // clang-format off
 
     // Amediatech
-    {"x96-air", {"X96-AIR"}},
-    {"x96-air-gbit", {"X96-AIR"}},
-    {"x96-max", {"X96-MAX"}},
+    {"x96-air", {"X96-AIR", true}},
+    {"x96-air-gbit", {"X96-AIR", true}},
+    {"x96-max", {"X96-MAX", true}},
 
     // Amlogic
-    {"p200", {"P200"}},
-    {"p201", {"P201"}},
-    {"p212", {"S905X-P212"}},
-    {"p230", {"P230-Q200"}},
-    {"p231", {"P230-Q200"}},
-    {"p241", {"GXL-P241"}},
-    {"p271", {"P271"}},
-    {"p281", {"P230-Q200"}},
-    {"q200", {"P230-Q200"}},
-    {"q201", {"P230-Q200"}},
-    {"s400", {"AXG-S400"}},
-    {"u200", {"U200"}},
+    {"p200", {"P200", false}},
+    {"p201", {"P201", false}},
+    {"p212", {"S905X-P212", false}},
+    {"p230", {"P230-Q200", false}},
+    {"p231", {"P230-Q200", false}},
+    {"p241", {"GXL-P241", false}},
+    {"p271", {"P271", false}},
+    {"p281", {"P230-Q200", false}},
+    {"q200", {"P230-Q200", false}},
+    {"q201", {"P230-Q200", false}},
+    {"s400", {"AXG-S400", false}},
+    {"u200", {"U200", false}},
 
-    // Azw
-    {"gsking-x", {"GSKING-X"}},
-    {"gt1-ultimate", {"P230-Q200"}},
-    {"gtking", {"GTKING-PRO"}},
+    // Azw (Beelink)
+    {"gsking-x", {"GSKING-X", true}},
+    {"gt1-ultimate", {"P230-Q200", true}},
+    {"gtking", {"GTKING-PRO", true}},
 
     // Bananapi
-    {"bpi-cm4", {"MNT-REFORM2-BPI-CM4"}},
-    {"bpi-cm4io", {"BPI-CM4IO"}},
-    {"bpi-m2-pro", {"BPI-M2-PRO"}},
-    {"bpi-m2s", {"BPI-M2S"}},
-    {"bpi-m5", {"BPI-M5"}},
+    {"bpi-cm4", {"MNT-REFORM2-BPI-CM4", true}},
+    {"bpi-cm4io", {"BPI-CM4IO", true}},
+    {"bpi-m2-pro", {"BPI-M2-PRO", true}},
+    {"bpi-m2s", {"BPI-M2S", false}},
+    {"bpi-m5", {"BPI-M5", false}},
 
     // Cyx
-    {"a95xf3-air", {"A95XF3-AIR"}},
-    {"a95xf3-air-gbit", {"A95XF3-AIR"}},
+    {"a95xf3-air", {"A95XF3-AIR", true}},
+    {"a95xf3-air-gbit", {"A95XF3-AIR", true}},
 
     // Dream
-    {"dreambox-one", {"DREAMBOX"}},
-    {"dreambox-two", {"DREAMBOX"}},
+    {"dreambox-one", {"DREAMBOX", true}},
+    {"dreambox-two", {"DREAMBOX", true}},
 
     // Freebox
-    {"fbx8am", {"fbx8am"}},
+    {"fbx8am", {"fbx8am", true}},
 
     // Friendlyarm
-    {"nanopi-k2", {"NANOPI-K2"}},
+    {"nanopi-k2", {"NANOPI-K2", true}},
 
     // Haochuangyi
-    {"h96-max", {"H96-MAX"}},
+    {"h96-max", {"H96-MAX", true}},
 
-    // Hardkernel
-    {"odroid-c2", {"ODROID-C2"}},
-    {"odroid-c4", {"ODROID-C4"}},
-    {"odroid-go-ultra", {"Odroid GO Ultra"}},
-    {"odroid-hc4", {"ODROID-HC4"}},
-    {"odroid-n2", {"ODROID-N2"}},
-    {"odroid-n2-plus", {"ODROID-N2"}},
-    {"odroid-n2l", {"ODROID-N2L"}},
+    // Hardkernel (ODROID)
+    {"odroid-c2", {"ODROID-C2", false}},
+    {"odroid-c4", {"ODROID-C4", false}},
+    {"odroid-go-ultra", {"Odroid GO Ultra", true}},
+    {"odroid-hc4", {"ODROID-HC4", false}},
+    {"odroid-n2", {"ODROID-N2", false}},
+    {"odroid-n2-plus", {"ODROID-N2", false}},
+    {"odroid-n2l", {"ODROID-N2L", false}},
 
     // Khadas
-    {"vim", {"KHADAS-VIM"}},
-    {"vim2", {"KHADAS-VIM2"}},
-    {"vim3", {"KHADAS-VIM3"}},
-    {"vim3l", {"G12B-KHADAS-VIM3L"}},
+    {"vim", {"KHADAS-VIM", true}},
+    {"vim2", {"KHADAS-VIM2", true}},
+    {"vim3", {"KHADAS-VIM3", true}},
+    {"vim3l", {"G12B-KHADAS-VIM3L", true}},
 
     // Kingnovel
-    {"r-box-pro", {"RBOX-PRO"}},
+    {"r-box-pro", {"RBOX-PRO", true}},
 
     // Libretech
-    {"aml-a311d-cc", {"LC-ALTA"}},
-    {"aml-s805x-ac", {"LIBRETECH-AC"}},
-    {"aml-s905d-pc", {"LIBRETECH-PC"}},
-    {"aml-s905d3-cc", {"LC-SOLITUDE"}},
-    {"aml-s905x-cc", {"LIBRETECH-CC"}},
-    {"aml-s905x-cc-v2", {"LIBRETECH-CC-V2"}},
-    {"aml-s912-pc", {"LIBRETECH-PC"}},
+    {"aml-a311d-cc", {"LC-ALTA", false}},
+    {"aml-s805x-ac", {"LIBRETECH-AC", false}},
+    {"aml-s905d-pc", {"LIBRETECH-PC", false}},
+    {"aml-s905d3-cc", {"LC-SOLITUDE", false}},
+    {"aml-s905x-cc", {"LIBRETECH-CC", false}},
+    {"aml-s905x-cc-v2", {"LIBRETECH-CC-V2", false}},
+    {"aml-s912-pc", {"LIBRETECH-PC", false}},
 
     // Minix
-    {"neo-u9h", {"P230-Q200"}},
+    {"neo-u9h", {"P230-Q200", true}},
 
     // Mntre
-    {"reform2-cm4", {"MNT-REFORM2-BPI-CM4"}},
+    {"reform2-cm4", {"MNT-REFORM2-BPI-CM4", true}},
 
     // Nexbox
-    {"a1", {"NEXBOX-A1"}},
-    {"a95x", {"NEXBOX-A95X"}},
+    {"a1", {"NEXBOX-A1", true}},
+    {"a95x", {"NEXBOX-A95X", true}},
 
     // Oranth
-    {"tx3-mini", {"P230-Q200"}},
+    {"tx3-mini", {"P230-Q200", true}},
 
     // Osmc
-    {"vero4k", {"VERO4K"}},
-    {"vero4k-plus", {"P230-Q200"}},
+    {"vero4k", {"VERO4K", true}},
+    {"vero4k-plus", {"P230-Q200", true}},
 
     // Phicomm
-    {"n1", {"P230-Q200"}},
+    {"n1", {"P230-Q200", true}},
 
     // Radxa
-    {"zero", {"RADXA-ZERO"}},
-    {"zero2", {"RADXA-ZERO2"}},
+    {"zero", {"RADXA-ZERO", true}},
+    {"zero2", {"RADXA-ZERO2", true}},
 
     // Seirobotics
-    {"sei510", {"SEI510"}},
-    {"sei610", {"SEI610"}},
+    {"sei510", {"SEI510", true}},
+    {"sei610", {"SEI610", true}},
 
     // Smartlabs
-    {"sml5442tw", {"P230-Q200"}},
+    {"sml5442tw", {"P230-Q200", true}},
 
     // Tronsmart
-    {"vega-s95", {"VEGA-S95"}},
-    {"vega-s95-meta", {"VEGA-S95"}},
-    {"vega-s95-pro", {"VEGA-S95"}},
-    {"vega-s95-telos", {"VEGA-S95"}},
-    {"vega-s96", {"P230-Q200"}},
+    {"vega-s95", {"VEGA-S95", true}},
+    {"vega-s95-meta", {"VEGA-S95", true}},
+    {"vega-s95-pro", {"VEGA-S95", true}},
+    {"vega-s95-telos", {"VEGA-S95", true}},
+    {"vega-s96", {"P230-Q200", true}},
 
     // Ugoos
-    {"am6", {"UGOOS-AM6"}},
+    {"am6", {"UGOOS-AM6", true}},
 
     // Videostrong
-    {"gxl-kii-pro", {"P230-Q200"}},
-    {"gxm-kiii-pro", {"P230-Q200"}},
-    {"kii-pro", {"KII-PRO"}},
+    {"gxl-kii-pro", {"P230-Q200", true}},
+    {"gxm-kiii-pro", {"P230-Q200", true}},
+    {"kii-pro", {"KII-PRO", true}},
 
     // Wetek
-    {"core2", {"P230-Q200"}},
-    {"hub", {"WETEK-HUB"}},
-    {"play2", {"WETEK-PLAY2"}},
+    {"core2", {"P230-Q200", true}},
+    {"hub", {"WETEK-HUB", true}},
+    {"play2", {"WETEK-PLAY2", true}},
 
     // clang-format on
 };
@@ -251,6 +252,10 @@ int main() {
         if (!it->second.sound_card_model.empty()) {
             SetProperty("ro.vendor.audio.primary.card_name",
                         GetNormalizedSoundCard(it->second.sound_card_model));
+        }
+
+        if (!it->second.bluetooth) {
+            SetProperty("config.disable_bluetooth", "true");
         }
     }
 
