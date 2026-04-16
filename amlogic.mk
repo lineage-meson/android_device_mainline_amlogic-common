@@ -64,6 +64,10 @@ $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 PRODUCT_PACKAGES += \
     media_profiles.xml
 
+# Recovery
+PRODUCT_COPY_FILES += \
+   $(AMLOGIC_COMMON_PATH)/init/init.recovery.amlogic.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.amlogic.rc
+
 # Services
 PRODUCT_PACKAGES += \
     aml_device_cfg
